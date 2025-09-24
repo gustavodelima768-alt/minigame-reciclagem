@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Minigame da Reciclagem</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #e6f7ff;
+    }
+    #game {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 50px;
+    }
+    .lixeira {
+      width: 100px;
+      height: 150px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      cursor: pointer;
+    }
+    .reciclavel {
+      background-color: lightgreen;
+    }
+    .nao-reciclavel {
+      background-color: lightcoral;
+    }
+    #lixos {
+      margin-top: 30px;
+    }
+    .lixo {
+      font-size: 2em;
+      cursor: grab;
+      margin: 10px;
+      display: inline-block;
+    }
+    #mensagem {
+      margin-top: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>♻️ Minigame da Reciclagem ♻️</h1>
+  <p>Arraste o lixo para a lixeira correta!</p>
+
+  <div id="game">
+    <div class="lixeira" data-tipo="plastico">🗑️ Plástico</div>
+    <div class="lixeira" data-tipo="metal">🗑️ Metal</div>
+    <div class="lixeira" data-tipo="papel">🗑️ Papel</div>
+    <div class="lixeira" data-tipo="vidro">🗑️ Vidro</div>
+    <div class="lixeira nao-reciclavel" data-tipo="nao">🗑️ Não Reciclável</div>
+  </div>
+
+  <div id="lixos">
+    <div class="lixo" draggable="true" data-tipo="plastico">🍼</div>
+    <div class="lixo" draggable="true" data-tipo="metal">🥄</div>
+    <div class="lixo" draggable="true" data-tipo="papel">🧻</div>
+    <div class="lixo" draggable="true" data-tipo="vidro">📺</div>
+    <div class="lixo" draggable="true" data-tipo="nao">🍌</div>
+  </div>
+
+  <div id="mensagem"></div>
+
+  <script>
+    const lixos = document.querySelectorAll('.lixo');
+    const lixeiras = document.querySelectorAll('.lixeira');
+    const mensagem = document.getElementById('mensagem');
+
+    const mensagensAcerto = [
+      "🎉 Parabéns! Você reciclou corretamente!",
+      "👏 Muito bem! Continue assim!",
+      "🚀 Você está mandando bem demais!",
+      "🌟 Excelente escolha!"
+    ];
+
+    const mensagensErro = [
+      "❌ Tá burro igual o Antonio!",
+      "❌ Errou de novo!",
+      "❌ Não! Lixeira errada!"
+    ];
+
+    lixos.forEach(lixo => {
+      lixo.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('tipo', lixo.getAttribute('data-tipo'));
+      });
+    });
+
+    lixeiras.forEach(lixeira => {
+      lixeira.addEventListener('dragover', e => {
+        e.preventDefault();
+      });
+
+      lixeira.addEventListener('drop', e => {
+        e.preventDefault();
+        const tipoLixo = e.dataTransfer.getData('tipo');
+        const tipoLixeira = lixeira.getAttribute('data-tipo');
+
+        if (tipoLixo === tipoLixeira) {
+          const msg = mensagensAcerto[Math.floor(Math.random() * mensagensAcerto.length)];
+          mensagem.textContent = msg;
+          mensagem.style.color = "green";
+        } else {
+          const msg = mensagensErro[Math.floor(Math.random() * mensagensErro.length)];
+          mensagem.textContent = msg;
+          mensagem.style.color = "red";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
